@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Fusion 360 MCP bridge",
+    "description": "Drives Autodesk Fusion 360 from DeepSeek Harness with 13 MCP tools: inspect the active design, bodies and parameters, edit parameters, export STEP/STL/F3D files, and run Fusion API Python on the live session's main thread. Requires Fusion 360 with the FusionDSHBridge add-in loaded (install it once with the script in tools/, see README) and Python 3.8+ on the host. The local bridge can execute arbitrary Python without authentication — use it only on a trusted machine and with a local document. Start with mcp__fusion360__fusion_status."
+  }
+}

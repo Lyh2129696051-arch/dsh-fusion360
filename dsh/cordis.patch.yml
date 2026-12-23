@@ -1,0 +1,30 @@
+# Fusion 360 bridge for DSH — bundle patch.
+#
+# The MCP client and server are already installed with DSH / this package.
+# Resolve the server path from the profile's module graph at mount time so
+# this patch works from any install location (plugin manager / npm / GitHub).
+#
+# The mcp-client exposes each server tool as
+# mcp__<serverName>__<tool> → mcp__fusion360__fusion_status,
+# mcp__fusion360__fusion_run_python, and so on.
+
+- insert:
+    - id: mcp-fusion360
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: fusion360
+        transport: stdio
+        # Python 3.8+ on the host.  Override with DSH_FUSION360_PYTHON.
+        command: !!js "process.env.DSH_FUSION360_PYTHON || (process.platform === 'win32' ? 'python' : 'python3')"
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-fusion360/package.json')), 'mcp_server', 'fusion_mcp_server.py')"
+        cwd: !!js "process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-fusion360/package.json'))"
+        env:
+          FUSION_DSH_BRIDGE_HOST: '127.0.0.1'
+          FUSION_DSH_BRIDGE_PORT: '27182'
+        # Modelling calls are slow, and the first call after a cold start has
+        # been measured at ~24 s.  The default would time out.
+        toolCallTimeoutMs: 120000
+        # Leave false so a Fusion-less start still boots DSH; the tools simply
+        # report that the bridge is unreachable until Fusion and the add-in run.
+        failOnStartupError: false

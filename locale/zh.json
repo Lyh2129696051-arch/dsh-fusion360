@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Fusion 360 MCP 桥接",
+    "description": "用 13 个 MCP 工具从 DeepSeek Harness 驱动 Autodesk Fusion 360：查看当前设计、体和参数，修改参数，导出 STEP/STL/F3D，并在正在运行的 Fusion 主线程上执行 Fusion API Python。需要 Fusion 360 已加载 FusionDSHBridge 插件（用 tools/ 中的脚本安装一次，详见 README），宿主机需有 Python 3.8+。本地桥无需认证即可执行任意 Python，请只在可信机器上、用本地文档使用。先调用 mcp__fusion360__fusion_status 检查连接。"
+  }
+}
