@@ -2,6 +2,8 @@
 
 This file is a checklist for the maintainer, not part of the runtime plugin.
 
+**Repository:** https://github.com/Lyh2129696051-arch/dsh-fusion360 (created 2026-12-23)
+
 ## What is already done
 
 - `package.json` is a valid DSH bundle manifest: `dsh.bundle.patch`, `engines.dsh`,
@@ -17,19 +19,19 @@ This file is a checklist for the maintainer, not part of the runtime plugin.
 
 ## Before you publish: things only you can provide
 
-The package deliberately has no `repository`, `homepage` or `bugs` yet: the
-correct values are your GitHub repository, which does not exist at the time of
-packaging. Add them after you create it, for example:
+The package's `repository`, `homepage` and `bugs` fields point to the GitHub
+repository (added 2026-12-23). If the repository is renamed or moved, update
+those fields, for example:
 
 ```json
 {
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/<owner>/<repo>.git"
+    "url": "git+https://github.com/Lyh2129696051-arch/dsh-fusion360.git"
   },
-  "homepage": "https://github.com/<owner>/<repo>#readme",
+  "homepage": "https://github.com/Lyh2129696051-arch/dsh-fusion360#readme",
   "bugs": {
-    "url": "https://github.com/<owner>/<repo>/issues"
+    "url": "https://github.com/Lyh2129696051-arch/dsh-fusion360/issues"
   }
 }
 ```
@@ -90,23 +92,23 @@ build step.
 The dsh-market plugin list is fed by
 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 (the market app itself does not accept entries). Open a PR there adding **one**
-file `data/plugins/<owner>__<repo>.yml`. Template, filled after your GitHub
+file `data/plugins/Lyh2129696051-arch__dsh-fusion360.yml`. Template, filled after your GitHub
 repo exists:
 
 ```yaml
-url: https://github.com/<owner>/<repo>
-name: <owner>/<repo>
+url: https://github.com/Lyh2129696051-arch/dsh-fusion360
+name: Lyh2129696051-arch/dsh-fusion360
 category: tools
 description:
   en: 'Drives Autodesk Fusion 360 from DeepSeek Harness through 13 MCP tools: inspect a live design, edit parameters, export CAD files and run Fusion API Python.'
   zh: '通过 13 个 MCP 工具从 DeepSeek Harness 驱动 Autodesk Fusion 360：查看实时设计、修改参数、导出 CAD 文件并执行 Fusion API Python。'
-icon: https://raw.githubusercontent.com/<owner>/<repo>/main/icon-180.png
+icon: https://raw.githubusercontent.com/Lyh2129696051-arch/dsh-fusion360/main/icon-180.png
 ```
 
 Rules worth checking before the PR
 (https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md):
 
-- The entry file name must be `<owner>__<repo>.yml` (or the monorepo form).
+- The entry file name must be `Lyh2129696051-arch__dsh-fusion360.yml` (or the monorepo form).
 - `url` must be the GitHub URL; `category` is `tools`.
 - The repo must declare a `dsh.bundle` manifest — ours does.
 - Icon must be a GitHub-hosted raster (we added `icon-180.png`); direct raw URL.
