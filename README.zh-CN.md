@@ -65,11 +65,20 @@ MCP 服务器是 DSH 拉起的普通子进程。插件跑在 Fusion **内部**�
 
 ## 安装
 
-**1. 安装这个 DSH bundle。** 在 DSH Desktop 的插件页面添加市场里的 `dsh-fusion360`，或运行：
+**1. 安装这个 DSH bundle。** 当前从 GitHub 仓库分发：
 
 ```sh
+dsh plugin --profile <profile> add github:Lyh2129696051-arch/dsh-fusion360
+```
+
+或者在 DSH Desktop 打开 **Plugins → Add plugin**，填入上面的 GitHub 地址。等包发布到 npm 之后，也可以用：
+
+```sh
+# npm 发布之后
 dsh plugin --profile <profile> add dsh-fusion360
 ```
+
+当前 release 是 [v1.1.0](https://github.com/Lyh2129696051-arch/dsh-fusion360/releases/tag/v1.1.0)。
 
 **2. 安装 Fusion add-in（只需一次）。** 它住在 Fusion 自己的 AddIns 文件夹里。装好上面的 bundle 后运行：
 

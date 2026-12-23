@@ -74,11 +74,22 @@ a `CustomEvent`, and executes them there.
 
 ## Install
 
-**1. Install this DSH bundle.** In DSH Desktop open **Plugins** and add `dsh-fusion360` from the market, or run:
+**1. Install this DSH bundle.** This repository is the current distribution:
 
 ```sh
+dsh plugin --profile <profile> add github:Lyh2129696051-arch/dsh-fusion360
+```
+
+or open **Plugins → Add plugin** in DSH Desktop and use that GitHub URL. Once
+the package is published to npm, `dsh plugin --profile <profile> add dsh-fusion360`
+will also work:
+
+```sh
+# after npm publication
 dsh plugin --profile <profile> add dsh-fusion360
 ```
+
+The current release tag is [v1.1.0](https://github.com/Lyh2129696051-arch/dsh-fusion360/releases/tag/v1.1.0).
 
 **2. Install the Fusion add-in once.** It lives in Fusion's own AddIns folder. With the bundle installed, run:
 
